@@ -7,7 +7,7 @@
 <meta name="description" content="SpaceOrb : macropad 15 touches, potentiomètre et écran OLED, construit à la main. Demande un exemplaire, propose des fonctionnalités, configure-le depuis ton navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--panel:#111;--line:#2a2a2a;--txt:#e8e6e3;--mute:#9a9792;--or:#ff5a00;--alu:linear-gradient(135deg,#eef0f2 0%,#9aa0a6 45%,#d3d6d9 70%,#767c82 100%);
 --head:"Chakra Petch",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif}
@@ -19,24 +19,20 @@ a{color:var(--or)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
-.logo{font:700 1.25rem var(--head);letter-spacing:.04em;color:var(--txt);text-decoration:none}
+.logo{font:500 1.25rem var(--head);letter-spacing:.04em;color:var(--txt);text-decoration:none}
 .logo i{color:var(--or);font-style:normal}
-nav{display:flex;gap:18px;flex-wrap:wrap}
+nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--txt)}
-h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.1;margin:0}
 h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:12px}
 section{padding:72px 0;border-top:1px solid var(--line)}
 .hero{border:0;padding:56px 0 72px;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
-.hero h1{font-size:clamp(3rem,10vw,6rem);font-weight:700;letter-spacing:.01em;background:var(--alu);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(3rem,10vw,6rem);font-weight:500;letter-spacing:.01em;background:var(--alu);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:46ch;color:var(--mute);font-size:1.1rem}
 #pad{width:100%;max-width:460px;height:auto;justify-self:center}
-.orbits{position:absolute;right:-180px;top:-120px;width:760px;height:760px;opacity:.55;pointer-events:none}
-.orbits g{transform-origin:center;animation:spin 90s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.orbits g{animation:none}}
-.btn{display:inline-block;font:700 1rem var(--head);letter-spacing:.03em;padding:12px 22px;border:0;border-radius:3px;background:var(--or);color:#000;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;font:500 1rem var(--head);letter-spacing:.03em;padding:12px 24px;border:0;border-radius:3px;background:var(--or);color:#000;text-decoration:none;cursor:pointer}
 .btn:hover{background:#ff7a2e}
 .btn.alt{background:transparent;color:var(--txt);border:1px solid #666}
 .btn.alt:hover{border-color:var(--or);color:var(--or)}
@@ -46,23 +42,17 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .ph{aspect-ratio:4/3;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:.9rem;text-align:center;padding:12px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin:28px 0 0}
-dt{font:700 1.1rem var(--head);color:var(--or);margin-bottom:4px}
+dt{font:500 1.1rem var(--head);color:var(--txt);margin-bottom:4px}
 dd{margin:0;color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-form{display:grid;gap:14px;margin-top:20px}
-label{display:grid;gap:6px;font-size:.92rem;color:var(--mute)}
-input,textarea,select{font:inherit;color:var(--txt);background:var(--panel);border:1px solid #3a3a3a;border-radius:3px;padding:11px 12px;width:100%}
+form{display:grid;gap:16px;margin-top:20px}
+label{display:grid;gap:8px;font-size:.92rem;color:var(--mute)}
+input,textarea,select{font:inherit;color:var(--txt);background:var(--panel);border:1px solid #3a3a3a;border-radius:3px;padding:12px;width:100%}
 input:focus,textarea:focus{border-color:var(--or);outline:none}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:112px;resize:vertical}
 .msg{min-height:1.4em;font-size:.92rem}
 .ok{color:#7ddf8a}.ko{color:#ff7b6b}
-.road{list-style:none;padding:0;margin:20px 0 0;border-left:2px solid var(--line)}
-.road li{padding:6px 0 6px 18px;position:relative}
-.road li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid #666}
-.road li.fait::before{background:var(--or);border-color:var(--or)}
-.road li.cours::before{border-color:var(--or)}
-.road small{color:var(--mute)}
-.plate{background:var(--alu);color:#111;border-radius:6px;padding:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 8px 30px rgba(255,90,0,.08)}
+.plate{background:var(--alu);color:#111;border-radius:6px;padding:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 .plate h2{color:#111}
 .plate label{color:#333}
 .plate input{background:#f4f5f6;color:#111;border-color:#7b8187}
@@ -71,27 +61,28 @@ textarea{min-height:110px;resize:vertical}
 .plate .btn.alt{color:#111;border-color:#111}
 .plate p{color:#222}
 #app{display:none;margin-top:8px}
-.log{background:#000;color:#ffb27d;font:.85rem/1.5 ui-monospace,Consolas,monospace;border-radius:3px;padding:12px;height:130px;overflow:auto;white-space:pre-wrap;margin-top:14px}
-.status{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:500}
+.log{background:#000;color:#ffb27d;font:.85rem/1.5 ui-monospace,Consolas,monospace;border-radius:3px;padding:12px;height:128px;overflow:auto;white-space:pre-wrap;margin-top:16px}
+.log:empty{display:none}
+.status{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:500}
 .dot{width:10px;height:10px;border-radius:50%;background:#555}
 .dot.on{background:var(--or);box-shadow:0 0 10px var(--or)}
-.notice{background:#1a0f08;border:1px solid var(--or);color:#ffc9a3;padding:10px 12px;border-radius:3px;font-size:.9rem;margin-top:14px}
+.notice{background:#1a0f08;border:1px solid var(--or);color:#ffc9a3;padding:12px;border-radius:3px;font-size:.9rem;margin-top:16px}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.sig{font:700 .95rem var(--head);padding:8px 16px;background:var(--alu);color:#111;border-radius:3px;letter-spacing:.04em}
+.sig{font:500 .95rem var(--head);padding:8px 16px;background:var(--alu);color:#111;border-radius:3px;letter-spacing:.04em}
 .hp{position:absolute;left:-9999px;opacity:0}
-.rel{background:var(--panel);border:1px solid var(--line);padding:22px}
+.rel{background:var(--panel);border:1px solid var(--line);padding:24px}
 .rel h3{font-size:1.2rem;margin-bottom:8px}
 .rel .v{color:var(--or);font-weight:500;margin:0 0 8px}
-.rel ul{margin:0;padding-left:18px;color:var(--mute)}
-.chk{display:flex;gap:10px;align-items:flex-start}
-.chk input{width:auto;margin-top:5px}
+.rel ul{margin:0;padding-left:20px;color:var(--mute)}
+.chk{display:flex;gap:12px;align-items:flex-start}
+.chk input{width:auto;margin-top:4px}
 .plate select{background:#f4f5f6;color:#111;border-color:#7b8187}
-.vinfo{margin-top:14px;font-weight:500}
+.vinfo{margin-top:16px;font-weight:500}
 details{border-top:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font:700 1rem var(--head)}
-details ul{color:var(--mute);margin:10px 0 0;padding-left:18px}
-@media(max-width:780px){.hero .wrap,.two{grid-template-columns:1fr}.orbits{right:-300px;top:-60px}}
+summary{cursor:pointer;font:500 1rem var(--head)}
+details ul{color:var(--mute);margin:12px 0 0;padding-left:20px}
+@media(max-width:780px){.hero .wrap,.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -103,11 +94,6 @@ details ul{color:var(--mute);margin:10px 0 0;padding-left:18px}
 
 <main id="top">
 <section class="hero">
-<svg class="orbits" viewBox="0 0 760 760" aria-hidden="true"><g fill="none" stroke="#ff5a00" stroke-width="1">
-<ellipse cx="380" cy="380" rx="360" ry="140" transform="rotate(-25 380 380)"/>
-<ellipse cx="380" cy="380" rx="300" ry="90" transform="rotate(35 380 380)"/>
-<ellipse cx="380" cy="380" rx="210" ry="210"/>
-<circle cx="146" cy="268" r="7" fill="#ff5a00"/><circle cx="640" cy="470" r="4" fill="#d3d6d9" stroke="none"/></g></svg>
 <div class="wrap">
 <div>
 <h1>SpaceOrb</h1>
@@ -120,7 +106,7 @@ details ul{color:var(--mute);margin:10px 0 0;padding-left:18px}
 
 <section id="galerie"><div class="wrap">
 <h2>Galerie</h2>
-<p style="color:var(--mute);max-width:56ch">Noir, orange et aluminium véritable.</p>
+<p style="color:var(--mute);max-width:56ch">Noir, orange et aluminium véritable</p>
 <div class="gal">
 <div class="ph"><img src="spaceorb-1.jpg" alt="SpaceOrb vu de face" onerror="this.remove()">Ajoute spaceorb-1.jpg</div>
 <div class="ph"><img src="spaceorb-2.jpg" alt="SpaceOrb vu de trois quarts" onerror="this.remove()">Ajoute spaceorb-2.jpg</div>
@@ -130,11 +116,11 @@ details ul{color:var(--mute);margin:10px 0 0;padding-left:18px}
 <section id="fonctions"><div class="wrap">
 <h2>Ce qu’il fait</h2>
 <dl>
-<div><dt>15 touches libres</dt><dd>Lettres, chiffres, touches F1 à F24 et modificateurs.</dd></div>
-<div><dt>4 modes programmables</dt><dd>Tourne le potentiomètre pour passer d’un mode à l’autre, chacun avec ses propres actions.</dd></div>
+<div><dt>15 touches libres</dt><dd>Lettres, chiffres, touches F1 à F24 et modificateurs</dd></div>
+<div><dt>4 modes programmables</dt><dd>Tourne le potentiomètre pour passer d’un mode à l’autre, chacun avec ses propres actions</dd></div>
 <div><dt>Écran intégré</dt><dd>Affiche le mode actif. Après un moment d’inactivité, il passe en écran de veille : une représentation de l’espace.</dd></div>
 <div><dt>Logiciel de programmation</dt><dd>Un logiciel gratuit pour Windows, macOS et Linux, pour programmer les touches et les modes. Il se télécharge dans la section Dernières versions.</dd></div>
-<div><dt>Mises à jour sans ligne de commande</dt><dd>Une fois ton clavier connecté au navigateur, tu mets à jour son micrologiciel d’un clic, sans ligne de commande et sans compétences en code.</dd></div>
+<div><dt>Mises à jour sans ligne de commande</dt><dd>Une fois ton clavier connecté au navigateur, tu mets à jour son micrologiciel d’un clic, sans ligne de commande et sans compétences en code</dd></div>
 </dl></div></section>
 
 <section id="idees"><div class="wrap" style="max-width:640px">
@@ -163,9 +149,9 @@ details ul{color:var(--mute);margin:10px 0 0;padding-left:18px}
 
 <section id="versions"><div class="wrap">
 <h2>Dernières versions</h2>
-<div class="two" id="last"><p style="color:var(--mute)">Bientôt disponible.</p></div>
-<h3 style="margin:44px 0 6px;font-size:1.4rem">Historique du micrologiciel</h3>
-<p style="color:var(--mute);margin:0 0 14px">Ce que chaque version ajoute par rapport à la précédente.</p>
+<div class="two" id="last"><p style="color:var(--mute)">Bientôt disponible</p></div>
+<h3 style="margin:48px 0 8px;font-size:1.4rem">Historique du micrologiciel</h3>
+<p style="color:var(--mute);margin:0 0 16px">Ce que chaque version ajoute par rapport à la précédente.</p>
 <div id="hist"></div>
 </div></section>
 
@@ -185,7 +171,7 @@ details ul{color:var(--mute);margin:10px 0 0;padding-left:18px}
 <div class="row" style="margin-top:0"><button class="btn" id="connect">Connecter mon SpaceOrb</button><button class="btn alt" id="update" disabled>Mettre à jour le firmware</button><button class="btn alt" id="logout">Me déconnecter</button></div>
 <div class="status"><span class="dot" id="dot"></span><span id="state">Aucun macropad connecté</span></div>
 <div class="vinfo" id="vinfo"></div>
-<label style="margin-top:14px">Version du micrologiciel à installer<select id="fwsel"></select></label>
+<label style="margin-top:16px">Version du micrologiciel à installer<select id="fwsel"></select></label>
 <div class="log" id="log" aria-live="polite"></div>
 </div>
 <div class="notice" id="warn" hidden></div>
@@ -234,7 +220,7 @@ if(typeof CONFIG==="undefined")console.warn("config.js introuvable : valeurs int
     const s=w/128,o='transform="rotate(-22 64 26)"';
     return '<g transform="translate('+x+' '+y+') scale('+s.toFixed(4)+')"><rect width="128" height="64" fill="#020a10"/><ellipse cx="64" cy="26" rx="46" ry="17" '+o+' fill="none" stroke="#4fc3ff" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/><circle cx="64" cy="26" r="9" fill="none" stroke="#9be4ff" stroke-width="1.6"/><ellipse cx="64" cy="26" rx="19" ry="5" '+o+' fill="none" stroke="#9be4ff" stroke-width="1.4"/><g '+o+'><circle r="2.6" fill="#d9f4ff"><animateMotion dur="7s" repeatCount="indefinite" path="M18,26a46,17 0 1,0 92,0a46,17 0 1,0 -92,0"/></circle></g>'+
     [[14,8],[108,12],[22,44],[100,40],[84,6]].map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.2" fill="#9be4ff"><animate attributeName="opacity" values="1;.2;1" dur="'+(2+i*.7)+'s" repeatCount="indefinite"/></circle>').join("")+
-    '<text x="64" y="60" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="2" fill="#7fd8ff" font-family="'+FONT+'">SPACEORB</text></g>';
+    '<text x="64" y="60" text-anchor="middle" font-size="8" font-weight="500" letter-spacing="2" fill="#7fd8ff" font-family="'+FONT+'">SPACEORB</text></g>';
   }
   let g='<polygon points="'+octS(0,0,W,H,C)+'" fill="#161616"/><polygon points="'+octS(6,6,W-12,H-12,C-3)+'" fill="none" stroke="#ff7a00" stroke-width="1.6"/>';
   g+='<polygon points="'+octS(26,16,78,54,8)+'" fill="#bfc3c8" stroke="#8d9297" stroke-width=".6"/>';
@@ -293,7 +279,11 @@ async function checkOwner(user){
     return}
   showApp(true);initApp(user);
 }
-if(!sb){
+if(!sb&&CFG.SUPABASE_URL){
+  showApp(false);$("f-auth").style.display="none";
+  $("warn").hidden=false;
+  $("warn").textContent="La connexion n’a pas pu se charger. Recharge la page, ou désactive ton bloqueur de publicités pour ce site.";
+}else if(!sb){
   showApp(true);
   $("warn").hidden=false;
   $("warn").textContent="Mode test : Supabase n’est pas configuré, l’accès n’est donc pas protégé. Renseigne SUPABASE_URL et SUPABASE_KEY avant de publier.";
@@ -336,8 +326,8 @@ async function loadReleases(){
     REL=data||[];
   }
   const fw=REL[0];
-  const cFw=fw?carte("Micrologiciel du clavier","Version "+norm(fw.version)+" · "+fmt(fw.date_sortie),fw.nouveautes):carte("Micrologiciel du clavier","Bientôt disponible.","");
-  let cSw=carte("Logiciel pour ordinateur","Bientôt disponible.","");
+  const cFw=fw?carte("Micrologiciel du clavier","Version "+norm(fw.version)+" · "+fmt(fw.date_sortie),fw.nouveautes):carte("Micrologiciel du clavier","Bientôt disponible","");
+  let cSw=carte("Logiciel pour ordinateur","Bientôt disponible","");
   if(CFG.SOFTWARE_REPO){
     try{
       const r=await fetch("https://api.github.com/repos/"+CFG.SOFTWARE_REPO+"/releases/latest");
