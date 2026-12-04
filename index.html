@@ -52,14 +52,8 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
 textarea{min-height:112px;resize:vertical}
 .msg{min-height:1.4em;font-size:.92rem}
 .ok{color:#7ddf8a}.ko{color:#ff7b6b}
-.plate{background:var(--alu);color:#111;border-radius:6px;padding:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
-.plate h2{color:#111}
-.plate label{color:#333}
-.plate input{background:#f4f5f6;color:#111;border-color:#7b8187}
-.plate .msg.ko{color:#b3261e}.plate .msg.ok{color:#1b6e2c}
-.plate a{color:#8a2f00;font-weight:500}
-.plate .btn.alt{color:#111;border-color:#111}
-.plate p{color:#222}
+.plate{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+.plate p{color:var(--mute)}
 #app{display:none;margin-top:8px}
 .log{background:#000;color:#ffb27d;font:.85rem/1.5 ui-monospace,Consolas,monospace;border-radius:3px;padding:12px;height:128px;overflow:auto;white-space:pre-wrap;margin-top:16px}
 .log:empty{display:none}
@@ -75,9 +69,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .rel h3{font-size:1.2rem;margin-bottom:8px}
 .rel .v{color:var(--or);font-weight:500;margin:0 0 8px}
 .rel ul{margin:0;padding-left:20px;color:var(--mute)}
+.chk[hidden]{display:none}
 .chk{display:flex;gap:12px;align-items:flex-start}
 .chk input{width:auto;margin-top:4px}
-.plate select{background:#f4f5f6;color:#111;border-color:#7b8187}
 .vinfo{margin-top:16px;font-weight:500}
 details{border-top:1px solid var(--line);padding:12px 0}
 summary{cursor:pointer;font:500 1rem var(--head)}
@@ -163,8 +157,8 @@ details ul{color:var(--mute);margin:12px 0 0;padding-left:20px}
 <form id="f-auth">
 <label>Email<input id="a-mail" type="email" required autocomplete="email"></label>
 <label>Mot de passe<input id="a-pass" type="password" minlength="8" required autocomplete="current-password"></label>
-<div class="row" style="margin-top:0"><button class="btn" type="submit">Me connecter</button><button class="btn alt" type="button" id="signup">Créer mon compte</button></div>
-<label class="chk"><input type="checkbox" id="a-notif"><span>Je veux recevoir un email quand une nouvelle version sort (jamais de publicité).</span></label>
+<label class="chk" id="a-notif-l" hidden><input type="checkbox" id="a-notif"><span>Je veux recevoir un email quand une nouvelle version sort (jamais de publicité).</span></label>
+<div class="row" style="margin-top:0"><button class="btn" type="submit" id="a-go">Me connecter</button><button class="btn alt" type="button" id="signup">Créer un compte</button></div>
 <div class="msg" id="a-msg" role="status"></div>
 </form></div>
 <div id="app">
@@ -289,17 +283,27 @@ if(!sb&&CFG.SUPABASE_URL){
   $("warn").textContent="Mode test : Supabase n’est pas configuré, l’accès n’est donc pas protégé. Renseigne SUPABASE_URL et SUPABASE_KEY avant de publier.";
 }else{
   sb.auth.getSession().then(({data})=>{if(data.session)checkOwner(data.session.user)});
+  let creation=false;
+  function setMode(on){
+    creation=on;$("a-notif-l").hidden=!on;if(!on)$("a-notif").checked=false;
+    $("a-go").textContent=on?"Créer mon compte":"Me connecter";
+    $("signup").textContent=on?"J’ai déjà un compte":"Créer un compte";
+    $("a-pass").autocomplete=on?"new-password":"current-password";amsg("",true);
+  }
   $("f-auth").addEventListener("submit",async e=>{
-    e.preventDefault();amsg("Connexion…",true);
+    e.preventDefault();
+    if(creation){
+      amsg("Création du compte…",true);
+      const {error}=await sb.auth.signUp({email:$("a-mail").value,password:$("a-pass").value,options:{data:{notifications:$("a-notif").checked}}});
+      if(error)return amsg("Création impossible : "+error.message,false);
+      setMode(false);amsg("Compte créé. Vérifie ta boîte mail, puis connecte-toi.",true);return;
+    }
+    amsg("Connexion…",true);
     const {data,error}=await sb.auth.signInWithPassword({email:$("a-mail").value,password:$("a-pass").value});
     if(error)return amsg("Email ou mot de passe incorrect.",false);
     amsg("",true);checkOwner(data.user);
   });
-  $("signup").addEventListener("click",async()=>{
-    if(!$("a-mail").value||$("a-pass").value.length<8)return amsg("Renseigne un email et un mot de passe de 8 caractères minimum.",false);
-    const {error}=await sb.auth.signUp({email:$("a-mail").value,password:$("a-pass").value,options:{data:{notifications:$("a-notif").checked}}});
-    amsg(error?"Création impossible : "+error.message:"Compte créé. Vérifie ta boîte mail, puis connecte-toi.",!error);
-  });
+  $("signup").addEventListener("click",()=>setMode(!creation));
   $("logout").addEventListener("click",async()=>{await sb.auth.signOut();showApp(false);amsg("Tu es déconnecté.",true)});
 }
 
