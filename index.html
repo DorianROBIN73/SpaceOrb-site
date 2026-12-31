@@ -69,7 +69,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .rel h3{font-size:1.2rem;margin-bottom:8px}
 .rel .v{color:var(--or);font-weight:500;margin:0 0 8px}
 .rel ul{margin:0;padding-left:20px;color:var(--mute)}
-.chk[hidden]{display:none}
+form[hidden]{display:none}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-top:24px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;color:var(--mute);font:500 1rem var(--head);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--txt);border-bottom-color:var(--or)}
+.code{letter-spacing:.4em;font-variant-numeric:tabular-nums;font-size:1.25rem}
+.plate .aide{margin:-8px 0 0;font-size:.9rem}
 .chk{display:flex;gap:12px;align-items:flex-start}
 .chk input{width:auto;margin-top:4px}
 .vinfo{margin-top:16px;font-weight:500}
@@ -152,15 +157,25 @@ details ul{color:var(--mute);margin:12px 0 0;padding-left:20px}
 <section id="espace"><div class="wrap" style="max-width:720px">
 <div class="plate">
 <h2>Mon SpaceOrb</h2>
-<p>Réservé aux propriétaires. Connecte-toi pour mettre à jour le micrologiciel de ton macropad. Après avoir créé ton compte, écris-moi à <a href="mailto:spaceorb.dorian@gmail.com?subject=Activation de mon compte SpaceOrb">spaceorb.dorian@gmail.com</a> pour que je valide ton adresse email.</p>
+<p>Réservé aux propriétaires d’un SpaceOrb. Connecte-toi pour mettre à jour le micrologiciel de ton clavier. Pour créer ton compte, il te faut le code à 6 chiffres de ton clavier.</p>
 <div id="auth">
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-login" aria-selected="true" aria-controls="f-auth">Se connecter</button><button type="button" role="tab" id="t-create" aria-selected="false" aria-controls="f-create">Créer un compte</button></div>
 <form id="f-auth">
 <label>Email<input id="a-mail" type="email" required autocomplete="email"></label>
-<label>Mot de passe<input id="a-pass" type="password" minlength="8" required autocomplete="current-password"></label>
-<label class="chk" id="a-notif-l" hidden><input type="checkbox" id="a-notif"><span>Je veux recevoir un email quand une nouvelle version sort (jamais de publicité).</span></label>
-<div class="row" style="margin-top:0"><button class="btn" type="submit" id="a-go">Me connecter</button><button class="btn alt" type="button" id="signup">Créer un compte</button></div>
+<label>Mot de passe<input id="a-pass" type="password" required autocomplete="current-password"></label>
+<button class="btn" type="submit">Me connecter</button>
+</form>
+<form id="f-create" hidden>
+<label>Email<input id="c-mail" type="email" required autocomplete="email"></label>
+<label>Mot de passe (8 caractères minimum)<input id="c-pass" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Code du clavier (6 chiffres)<input id="c-code" class="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"></label>
+<p class="aide">Sur ton SpaceOrb, choisis le mode « Bienvenue » avec le potentiomètre, clique dans la case du code, puis appuie sur la touche 2. Le code ne sert qu’une fois.</p>
+<label class="chk"><input type="checkbox" id="a-notif"><span>Je veux recevoir un email quand une nouvelle version sort (jamais de publicité).</span></label>
+<button class="btn" type="submit">Créer mon compte</button>
+</form>
 <div class="msg" id="a-msg" role="status"></div>
-</form></div>
+</div>
+
 <div id="app">
 <div class="row" style="margin-top:0"><button class="btn" id="connect">Connecter mon SpaceOrb</button><button class="btn alt" id="update" disabled>Mettre à jour le firmware</button><button class="btn alt" id="logout">Me déconnecter</button></div>
 <div class="status"><span class="dot" id="dot"></span><span id="state">Aucun macropad connecté</span></div>
@@ -268,13 +283,13 @@ async function checkOwner(user){
   if(error||!data){
     showApp(false);
     const m=$("a-msg");m.className="msg ko";
-    const a=document.createElement("a");a.href="mailto:spaceorb.dorian@gmail.com?subject=Activation de mon compte SpaceOrb";a.textContent="spaceorb.dorian@gmail.com";
-    m.replaceChildren("Compte créé, mais pas encore validé. Pour être activé, écris-moi à ",a," en indiquant l’adresse email de ton compte.");
+    const a=document.createElement("a");a.href="mailto:spaceorb.dorian@gmail.com?subject=Mon compte SpaceOrb";a.textContent="spaceorb.dorian@gmail.com";
+    m.replaceChildren("Ce compte n’est associé à aucun clavier. Écris-moi à ",a," en indiquant l’adresse email de ton compte.");
     return}
   showApp(true);initApp(user);
 }
 if(!sb&&CFG.SUPABASE_URL){
-  showApp(false);$("f-auth").style.display="none";
+  showApp(false);$("auth").style.display="none";
   $("warn").hidden=false;
   $("warn").textContent="La connexion n’a pas pu se charger. Recharge la page, ou désactive ton bloqueur de publicités pour ce site.";
 }else if(!sb){
@@ -283,27 +298,29 @@ if(!sb&&CFG.SUPABASE_URL){
   $("warn").textContent="Mode test : Supabase n’est pas configuré, l’accès n’est donc pas protégé. Renseigne SUPABASE_URL et SUPABASE_KEY avant de publier.";
 }else{
   sb.auth.getSession().then(({data})=>{if(data.session)checkOwner(data.session.user)});
-  let creation=false;
-  function setMode(on){
-    creation=on;$("a-notif-l").hidden=!on;if(!on)$("a-notif").checked=false;
-    $("a-go").textContent=on?"Créer mon compte":"Me connecter";
-    $("signup").textContent=on?"J’ai déjà un compte":"Créer un compte";
-    $("a-pass").autocomplete=on?"new-password":"current-password";amsg("",true);
+  function onglet(creer){
+    $("f-auth").hidden=creer;$("f-create").hidden=!creer;
+    $("t-login").setAttribute("aria-selected",!creer);$("t-create").setAttribute("aria-selected",creer);
+    amsg("",true);
   }
+  $("t-login").addEventListener("click",()=>onglet(false));
+  $("t-create").addEventListener("click",()=>onglet(true));
   $("f-auth").addEventListener("submit",async e=>{
-    e.preventDefault();
-    if(creation){
-      amsg("Création du compte…",true);
-      const {error}=await sb.auth.signUp({email:$("a-mail").value,password:$("a-pass").value,options:{data:{notifications:$("a-notif").checked}}});
-      if(error)return amsg("Création impossible : "+error.message,false);
-      setMode(false);amsg("Compte créé. Vérifie ta boîte mail, puis connecte-toi.",true);return;
-    }
-    amsg("Connexion…",true);
+    e.preventDefault();amsg("Connexion…",true);
     const {data,error}=await sb.auth.signInWithPassword({email:$("a-mail").value,password:$("a-pass").value});
     if(error)return amsg("Email ou mot de passe incorrect.",false);
     amsg("",true);checkOwner(data.user);
   });
-  $("signup").addEventListener("click",()=>setMode(!creation));
+  $("f-create").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const code=$("c-code").value.trim();
+    if(!/^[0-9]{6}$/.test(code))return amsg("Le code doit contenir 6 chiffres.",false);
+    amsg("Création du compte…",true);
+    const {error}=await sb.auth.signUp({email:$("c-mail").value,password:$("c-pass").value,options:{data:{code,notifications:$("a-notif").checked}}});
+    if(error)return amsg(/saving new user/i.test(error.message)?"Code invalide ou déjà utilisé. Vérifie les 6 chiffres sur ton clavier.":"Création impossible : "+error.message,false);
+    $("f-create").reset();onglet(false);
+    amsg("Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.",true);
+  });
   $("logout").addEventListener("click",async()=>{await sb.auth.signOut();showApp(false);amsg("Tu es déconnecté.",true)});
 }
 
